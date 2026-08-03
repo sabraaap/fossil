@@ -1,0 +1,25 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+data:
+  vlm_feedback: True
+
+model:
+  use_task_feedback: True
+  hidden_size: 768
+  n_layer: 12
+  n_head: 12
+
+training:
+  algo: bc
+  lr: 0.000025
+  batch_size: 32
+
+evaluation:
+  test_with_task_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: bc-bs-32-lr-0.000025-base-vit-gemini

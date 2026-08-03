@@ -1,0 +1,100 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - experiment: null
+
+data:
+  env_spec: GoToSimilarDistsUniqueGoalStrictlyColorType
+  num_train_seeds: 4096
+  eps_per_seed: 1
+  record_video: False
+  overwrite_existing_dirs: True
+  delete_local_after_upload: False
+  val_split: 0.2
+  max_shard_size: 2GB
+  context: False
+  overfit: False
+  test: False
+  include_failed_eps: False
+  only_bot: False
+  no_bot: False
+  only_some_rand: False
+  vlm_feedback: False
+
+preprocessing:
+  text_encoder_type: sentence-transformer-pretrained
+  image_encoder_type: cnn-scratch
+
+model:
+  hidden_size: 128
+  decoder_type: llama
+  use_flash_attention: True
+  use_mission: True
+  repeat_mission: False
+  use_rtgs: False
+  use_intermediate_rewards: False
+  discount_rewards: False
+  normalise_rewards: False
+  discount_rtgs: False
+  use_rule_feedback: False
+  use_task_feedback: False
+  use_instructions: False
+  use_image_loss: False
+  image_loss_similarity_based: False
+  use_feedback_loss: False
+  feedback_loss_similarity_based: False
+  use_reward_loss: False
+  reward_loss_ordinal: False
+  reward_loss_two_hot: False
+  learn_coeffs_multi_loss: True
+  decoder_embed_positions: True
+  obs_conditioning_order: feedback_first
+  project_images_llava_style: False
+  n_layer: 3
+  n_head: 1
+  rq: null
+
+training:
+  algo: dt
+  epochs: 40
+  batch_size: 64
+  lr: 0.00005
+  lr_warmup: False
+  warmup_ratio: 0.15
+  lr_decay: False
+  weight_decay: 0.0001
+  gradient_clip_val: 0.25
+  output_attentions: False
+
+logging:
+  wandb_logger: True
+  log_model: True
+  save_last: True
+  save_best: True
+  log_interval: 1
+  val_interval: 0.1
+  save_interval: 10
+  experiment_type: test
+  experiment_name: null
+
+evaluation:
+  num_test_seeds: 128
+  target_return: 1.0
+  test_with_mission: True
+  test_with_repeat_mission: False
+  test_with_rule_feedback: False
+  test_with_task_feedback: False
+  test_with_instructions: False
+  temperature: null
+  topk: null
+  use_best_model: True
+  random_feedback: False
+  replace_only: True
+  random_prob: 0.0
+  sticky_action_prob: 0.0
+  random_action_prob: 0.0
+  done_success_verification: False
+  strict_success_verification: False
+  attempts: 1
+  save_episode_data: False

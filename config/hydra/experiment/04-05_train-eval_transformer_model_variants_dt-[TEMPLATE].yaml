@@ -1,0 +1,46 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+# data:
+  # * Change number of seeds for higher data regimens or different seeds:eps-per-seed ratios
+  # num_train_seeds: 4096
+  # * Change episodes per seed for different seeds:eps-per-seed ratios
+  # eps_per_seed: 1
+  # * Disable bot episodes (for experiments evaluating the importance of bot episodes)
+  # no_bot: True
+  # * Enable failed episodes (for experiments evaluating the importance of failed episodes)
+  # include_failed_eps: True
+
+model:
+  use_rtgs: True
+  use_task_feedback: True
+  # * Enable rule feedback for variant using both types
+  # use_rule_feedback: True
+  # * Enable intermediate rewards (optionally disable feedbacks) for variants using intermediate rewards (and feedback)
+  # use_intermediate_rewards: "subgoal_success"
+  # * Disable discounting of rewards and/or returns
+  # discount_rewards: True
+  # discount_rtgs: True
+  # * Enable auxiliary losses
+  # use_image_loss: True
+  # use_reward_loss: True
+  # use_feedback_loss: True
+  # * Change hidden size, number of layers and number of heads to correspond to different ViT/Octo architectures
+  # hidden_size: 192
+  # n_layer: 12
+  # n_head: 3
+
+evaluation:
+  # * Optionally disable task feedback if testing without feedback
+  test_with_task_feedback: True
+  # * Enable evaluating with rule feedback for variant using both types (given we are also testing with feedback)
+  # test_with_rule_feedback: True
+  # * Enable evaluating with random feedback (optionally adjust random probability)
+  # random_feedback: True
+  # random_prob: 1.0
+
+logging:
+  experiment_type: variant
+  experiment_name: dt-[TBC]

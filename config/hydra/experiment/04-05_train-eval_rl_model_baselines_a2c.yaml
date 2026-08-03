@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+training:
+  algo: a2c
+
+logging:
+  experiment_type: baseline
+  experiment_name: a2c-sparse

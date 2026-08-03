@@ -1,0 +1,194 @@
+[project]
+name = "fossil"
+version = "0.1.0"
+description = "Experiments for language feedback in embodied imitation learning"
+authors = [{ name = "Sabrina McCallum", email = "sabrina.mccallum@outlook.com" }]
+requires-python = ">=3.11,<3.12"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "babyai-xgen",
+    "datasets==2.18.0",
+    "fonttools==4.25.0",
+    "huggingface-hub==0.27.1",
+    "hydra-core==1.3.2",
+    "hydra-submitit-launcher==1.2.0",
+    "loguru==0.7.2",
+    "minigrid==2.3.1",
+    "omegaconf==2.3.0",
+    "pyarrow==12.0.1",
+    "pydantic-settings==2.2.1",
+    "pygame==2.5.2",
+    "python-dotenv==1.0.1",
+    "safetensors==0.4.2",
+    "sentence-transformers==2.3.1",
+    "smmap==5.0.1",
+    "submitit==1.5.1",
+    "tensorboardx==2.6.2.2",
+    "tokenizers==0.15.2",
+    "torch==2.2.0",
+    "torchvision==0.17.0",
+    "transformers==4.37.2",
+    "wandb==0.16.3",
+    "lightning>=2.2.3,<3",
+    "pandas==2.2.2",
+    "essential-generators~=1.0",
+    "lorem-text~=2.1",
+    "pytest>=8.2.2,<9",
+    "pytest-timeout>=2.3.1,<3",
+    "numpy>=1,<2",
+    "moviepy>=1.0.3,<2",
+    "imageio>=2.34.2,<3",
+    "poethepoet>=0.27.0,<0.28",
+    "pillow>=10.4.0,<11",
+    "nbformat>=5.10.4,<6",
+    "torch-ac==1.4.0",
+    "tqdm>=4.67.1,<5",
+    "sniffio>=1.3.1,<2",
+    "google-genai>=1.15.0,<2",
+    "opencv-python>=4.11.0.86",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.5,<7",
+    "ruff>=0.8.1,<0.9",
+    "pre-commit>=4.0.1,<5",
+]
+
+[tool.uv.sources]
+babyai-xgen = { git = "https://github.com/sabraaap/babyai-xgen.git", tag = "v0.1.0" }
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: seeded episode-generation stress tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 99
+target-version = "py311"
+unsafe-fixes = true
+src = ["src"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+# Enable every possible rule
+select = ["ALL"]
+ignore = [
+    # Allow function call as argument default
+    "B008",
+    # Don't ask for docstring at top of module --- put it in the functions/classes
+    "D100",
+    # Do not check for docstring within __init__ method
+    "D107",
+    # Don't ask about line length, Black recommends using bugbear B950 instead
+    "E501",
+    # Disable because this project uses jaxtyping (https://github.com/google/jaxtyping/blob/main/FAQ.md#flake8-is-throwing-an-error)
+    "F722",
+    # Allow import to be uppercase, because torch.nn.functional as F
+    "N812",
+    # Allow asserts to be used because they're just convenient for type-narrowing. Type-narrowing
+    # is more important than the possibility that someone is running python with -O (in optimized
+    # mode).
+    # https://stackoverflow.com/a/68429294
+    "S101",
+    # Do not enforce annotations for self, cls, or similar
+    "ANN1",
+    # Do not block using 'Any' type since it happens
+    "ANN401",
+    # Let Black handle commas
+    "COM",
+    # Let logging use f-strings
+    "G004",
+    # Disable 'flake8-errmsg' because we assume users of this project can read tracebacks
+    "EM",
+    # Allow TODO comments
+    "FIX002",
+    # We don't need to care about creating separate exception classes for every single type of
+    # error
+    "TRY003",
+    # Allow assigning variables before returning them
+    "RET504",
+    # Don't care about requiring an author name or issue link for a todo
+    "TD002",
+    "TD003",
+    # Disable flagging commented-out code because it's false-positives on shape comments
+    "ERA001",
+    # Things to ignore because ruff's formatter says so
+    # https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules
+    "D206",
+    "D300",
+    "E111",
+    "E114",
+    "E117",
+    "ISC001",
+    "ISC002",
+    "Q000",
+    "Q001",
+    "Q002",
+    "Q003",
+    "W191",
+]
+unfixable = [
+    # Do not remove unused variables
+    "F841",
+    # Do not auto-remove commented out code
+    "ERA001",
+]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "double"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-type-checking]
+exempt-modules = ["typing", "typing_extensions", "pydantic_numpy"]
+runtime-evaluated-base-classes = [
+    "pydantic.BaseModel",
+    "pydantic.generics.GenericModel",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["src"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 18
+
+[tool.ruff.lint.per-file-ignores]
+"{src/,}tests/*" = ["D", "S101", "INP001", "PLR2004", "FBT001", "SLF001"]
+"scripts/*" = ["INP001"]
+"src/**/__init__.py" = ["D", "F401", "I002"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pylint]
+max-args = 20
+
+[tool.poe.tasks.install-flash-attn]
+shell = """
+    pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.5.8/flash_attn-2.5.8+cu122torch2.2cxx11abiFALSE-cp311-cp311-linux_x86_64.whl#sha256=3b09e1de731c8e9a80abf0f82a7bffb4894b1077e7eb83ba70e43c66b4391845
+    python -c "from transformers.utils import is_flash_attn_2_available; print(f'Flash attention is available: \\033[92m{is_flash_attn_2_available()}\\033[00m')"
+"""
+help = "Install flash attention for torch2.2+cu12. See https://github.com/Dao-AILab/flash-attention/releases/tag/v2.6.3 for releases."

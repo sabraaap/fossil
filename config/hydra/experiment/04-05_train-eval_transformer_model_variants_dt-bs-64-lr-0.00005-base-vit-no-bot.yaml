@@ -1,0 +1,26 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+data:
+  no_bot: True
+
+model:
+  use_rtgs: True
+  use_task_feedback: True
+  use_intermediate_rewards: "subgoal_success"
+  hidden_size: 768
+  n_layer: 12
+  n_head: 12
+
+training:
+  batch_size: 64
+  lr: 0.00005
+
+evaluation:
+  test_with_task_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: dt-bs-64-lr-0.00005-base-vit-dense-no-bot

@@ -1,0 +1,19 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+model:
+  use_task_feedback: True
+
+training:
+  algo: bc
+  lr: 0.000025
+  batch_size: 32
+
+evaluation:
+  test_with_task_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: bc-bs-32-lr-0.000025

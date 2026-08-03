@@ -1,0 +1,18 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+model:
+  use_rtgs: True
+  use_intermediate_rewards: "subgoal_success"
+  use_reward_loss: True
+  reward_loss_two_hot: True
+
+training:
+  batch_size: 64
+  lr: 0.00005
+
+logging:
+  experiment_type: baseline
+  experiment_name: dt-bs-64-lr-0.00005-dense-rew-loss-two-hot

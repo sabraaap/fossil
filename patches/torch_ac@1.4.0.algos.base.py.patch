@@ -1,0 +1,79 @@
+--- /users/sm2152/.local/share/flight/env/conda+default/envs/myenv/lib/python3.11/site-packages/torch_ac/algos/base.py	2025-04-21 17:55:05.693652203 +0100
++++ patches/temp/algos/base.py	2025-04-21 16:26:28.350123808 +0100
+@@ -3,19 +3,19 @@
+
+ from torch_ac.format import default_preprocess_obss
+ from torch_ac.utils import DictList, ParallelEnv
+-
++from gymnasium.vector import AsyncVectorEnv
+
+ class BaseAlgo(ABC):
+     """The base class for RL algorithms."""
+
+     def __init__(self, envs, acmodel, device, num_frames_per_proc, discount, lr, gae_lambda, entropy_coef,
+-                 value_loss_coef, max_grad_norm, recurrence, preprocess_obss, reshape_reward):
++                 value_loss_coef, max_grad_norm, recurrence, preprocess_obss, reshape_reward, alt_rewards):
+         """
+         Initializes a `BaseAlgo` instance.
+
+         Parameters:
+         ----------
+-        envs : list
++        envs : list | AsyncVectorEnv
+             a list of environments that will be run in parallel
+         acmodel : torch.Module
+             the model
+@@ -42,11 +42,12 @@
+         reshape_reward : function
+             a function that shapes the reward, takes an
+             (observation, action, reward, done) tuple as an input
++        alt_rewards: str
++            label of the alternative reward returned as part of the info
+         """
+
+         # Store parameters
+-
+-        self.env = ParallelEnv(envs)
++        self.env = envs if isinstance(envs, AsyncVectorEnv) else ParallelEnv(envs)
+         self.acmodel = acmodel
+         self.device = device
+         self.num_frames_per_proc = num_frames_per_proc
+@@ -59,6 +60,7 @@
+         self.recurrence = recurrence
+         self.preprocess_obss = preprocess_obss or default_preprocess_obss
+         self.reshape_reward = reshape_reward
++        self.alt_rewards = alt_rewards
+
+         # Control parameters
+
+@@ -72,14 +74,14 @@
+
+         # Store helpers values
+
+-        self.num_procs = len(envs)
++        self.num_procs = envs.num_envs if hasattr(envs, 'num_envs') else len(envs)
+         self.num_frames = self.num_frames_per_proc * self.num_procs
+
+         # Initialize experience values
+
+         shape = (self.num_frames_per_proc, self.num_procs)
+
+-        self.obs = self.env.reset()
++        self.obs, _ = self.env.reset()
+         self.obss = [None] * (shape[0])
+         if self.acmodel.recurrent:
+             self.memory = torch.zeros(shape[1], self.acmodel.memory_size, device=self.device)
+@@ -135,9 +137,12 @@
+                     dist, value = self.acmodel(preprocessed_obs)
+             action = dist.sample()
+
+-            obs, reward, terminated, truncated, _ = self.env.step(action.cpu().numpy())
++            obs, reward, terminated, truncated, info = self.env.step(action.cpu().numpy())
+             done = tuple(a | b for a, b in zip(terminated, truncated))
+
++            if self.alt_rewards:
++                reward = info[self.alt_rewards]
++
+             # Update experiences values
+
+             self.obss[i] = self.obs

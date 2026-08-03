@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+model:
+  use_rtgs: True
+  use_task_feedback: True
+  use_feedback_loss: True
+  feedback_loss_similarity_based: True
+  hidden_size: 768
+  n_layer: 12
+  n_head: 12
+
+training:
+  batch_size: 64
+  lr: 0.00005
+
+evaluation:
+  test_with_task_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: dt-bs-64-lr-0.00005-base-vit-sparse-feedb-loss-cosine

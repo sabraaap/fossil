@@ -1,0 +1,20 @@
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - experiment=rq_1_1_04_train_transformer_model_variants_dt
+  - data.num_train_seeds=1028
+  - training.epochs=20
+  - logging.log_model=False
+  - training.output_attentions=False
+  - ${args_no_hyphens}
+program: scripts/entrypoints/4_train_transformer_model.py
+entity: sabrina-mccallum
+project: fdt-r
+method: grid
+metric:
+  goal: minimize
+  name: val_loss
+parameters:
+  training.lr:
+    values: [0.00001, 0.0005, 0.0001, 0.005]

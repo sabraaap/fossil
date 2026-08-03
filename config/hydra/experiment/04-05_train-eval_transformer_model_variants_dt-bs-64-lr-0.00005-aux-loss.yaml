@@ -1,0 +1,22 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+model:
+  use_rtgs: True
+  use_task_feedback: True
+  use_intermediate_rewards: "subgoal_success"
+  use_feedback_loss: True
+  feedback_loss_similarity_based: True
+
+training:
+  batch_size: 64
+  lr: 0.00005
+
+evaluation:
+  test_with_task_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: dt-bs-64-lr-0.00005-dense-feedb-loss-cosine

@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+model:
+  use_rtgs: True
+  use_rule_feedback: True
+  use_intermediate_rewards: "action_failure"
+  use_feedback_loss: True
+  hidden_size: 768
+  n_layer: 12
+  n_head: 12
+
+training:
+  batch_size: 32
+  lr: 0.000025
+
+evaluation:
+  test_with_rule_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: dt-bs-32-lr-0.000025-base-vit-dense-feedb-loss-mse

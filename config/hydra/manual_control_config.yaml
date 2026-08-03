@@ -1,0 +1,15 @@
+defaults:
+  # Use the basic (built-in) launcher by default
+  # To override the launcher use e.g. python scripts/gen_episodes.py --multirun hydra/launcher=local
+  # Config params can be overriden with e.g. python scripts/gen_episodes.py --multirun hydra/launcher=local hydra.launcher.mem_gb=8
+  - override hydra/launcher: basic
+
+manual_control:
+  env_spec: Default
+  seed: null
+  record: True
+  speed: 1.0
+  save_log: True
+  intermediate_rewards: False
+  random_feedback: False
+  random_prob: 0.0

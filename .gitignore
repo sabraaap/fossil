@@ -1,0 +1,67 @@
+# Lightning
+lightning_logs/
+
+# W&B
+wandb*
+!wandb.sh
+artifacts/
+
+# Hydra
+outputs/
+multirun/
+
+# Data
+data/
+tmp/
+demos/
+storage/
+.cache
+
+# Typing / Linting
+.mypy_cache/
+.pylintrc
+mypy.ini
+.ruff_cache
+
+
+# Python / OS
+*__pycache__
+*egg-info/
+.DS_Store
+
+
+# Scratchpad
+scratchpad/
+
+
+# Environment
+.venv
+.env
+
+
+# Other
+archive
+orig
+nohop.out
+*slurm-*
+*examples*
+tmp_output.txt
+*example*
+!.env.example
+.nfs*
+.vscode/
+*.csv
+*.txt
+*.xlsx
+logs/
+models/
+
+
+
+### asdf ###
+.tool-versions
+.rtx.toml
+.mise.toml
+
+# Original BabyAI code
+src/babyai

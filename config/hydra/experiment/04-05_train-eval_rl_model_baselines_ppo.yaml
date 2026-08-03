@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+training:
+  algo: ppo
+
+logging:
+  experiment_type: baseline
+  experiment_name: ppo-sparse

@@ -1,0 +1,21 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+model:
+  decoder_type: standard-dt
+  use_rtgs: True
+  use_task_feedback: True
+  use_intermediate_rewards: "subgoal_success"
+
+training:
+  batch_size: 64
+  lr: 0.00005
+
+evaluation:
+  test_with_task_feedback: True
+
+logging:
+  experiment_type: variant
+  experiment_name: dt-bs-64-lr-0.00005-dense-gpt2-backbone

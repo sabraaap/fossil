@@ -1,0 +1,35 @@
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - experiment=04-05_train-eval_rl_model_baselines_ppo
+  - model.rq=RQ_1_1
+  - logging.experiment_type=baseline
+  - logging.experiment_name=rl_ppo
+  - ${args_no_hyphens}
+program: scripts/entrypoints/4_train_rl_model.py
+entity: sabrina-mccallum
+project: feedback-conditioning-icml-2025
+method: random
+metric:
+  goal: maximize
+  name: return_mean
+parameters:
+  training.discount:
+    values: [0.97, 0.98, 0.99, 0.995, 0.999]
+  training.lr:
+    values: [0.0001, 0.0003, 0.001, 0.003]
+  training.gae_lambda:
+    values: [0.90, 0.93, 0.95, 0.98]
+  training.entropy_coef:
+    values: [0.0, 0.005, 0.01, 0.02, 0.03]
+  training.value_loss_coef:
+    values: [0.3, 0.5, 0.7, 1.0]
+  training.max_grad_norm:
+    values: [0.3, 0.5, 0.7, 1.0]
+  training.optim_eps:
+    values: [0.00000001, 0.0000001, 0.000001, 0.00001] # [1e-8, 1e-7, 1e-6, 1e-5]
+  training.optim_alpha:
+    values: [0.90, 0.95, 0.99, 0.995, 0.999]
+  training.clip_eps:
+    values: [0.1, 0.15, 0.2, 0.25, 0.3]

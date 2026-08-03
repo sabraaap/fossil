@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+training:
+  algo: ppo
+  alt_rewards: subgoal_success
+
+logging:
+  experiment_type: baseline
+  experiment_name: ppo-dense

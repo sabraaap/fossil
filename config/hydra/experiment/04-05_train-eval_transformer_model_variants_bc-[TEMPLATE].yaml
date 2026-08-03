@@ -1,0 +1,48 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+# data:
+  # * Change number of seeds for higher data regimens or different seeds:eps-per-seed ratios
+  # num_train_seeds: 4096
+  # * Change episodes per seed for different seeds:eps-per-seed ratios
+  # eps_per_seed: 1
+  # * Optionally only use some random episodes
+  # only_some_rand: True
+
+model:
+  use_task_feedback: True
+  # * Enable rule feedback for variant using both types
+  # use_rule_feedback: True
+  # * Enable granular instructions (disable feedback if using this)
+  # use_instructions: True
+  # * Enable auxiliary losses
+  # use_image_loss: True
+  # use_feedback_loss: True
+  # * Change hidden size, number of layers and number of heads to correspond to different ViT/Octo architectures
+  # hidden_size: 192
+  # n_layer: 12
+  # n_head: 3
+  rq: RQ_1_1
+
+training:
+  algo: bc
+  # * Overwrite settings in config for lr and batch size (if using different settings for BC and DT models)
+  lr: 0.00001
+  batch_size: 32
+
+evaluation:
+  # * Optionally disable task feedback if testing without feedback
+  test_with_task_feedback: True
+  # * Enable evaluating with rule feedback for variant using both types (given we are also testing with feedback)
+  # test_with_rule_feedback: True
+  # * Enable evaluating with granular instructions (disable feedback if using this)
+  # test_with_instructions: True
+  # * Enable evaluating with random feedback (optionally adjust random probability)
+  # random_feedback: True
+  # random_prob: 1.0
+
+logging:
+  experiment_type: variant
+  experiment_name: bc-[TBC]
